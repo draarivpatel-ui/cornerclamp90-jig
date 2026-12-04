@@ -1,0 +1,16 @@
+{
+  "name": "cornerclamp90-jig",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Zero-dependency parametric cam-lock right-angle and picture-frame assembly jig",
+  "type": "module",
+  "scripts": {
+    "generate": "node src/generate.mjs",
+    "audit": "node src/audit.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "license": "CC0-1.0"
+}

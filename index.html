@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CornerClamp 90 sizing and miter-tolerance companion</title>
+<style>
+:root{color-scheme:light;--ink:#1d2733;--muted:#5f6d7d;--line:#cbd5df;--accent:#b85c28;--ok:#197345;--bad:#a52d2d;--panel:#f6f8fa}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#fff;line-height:1.45}
+main{max-width:1180px;margin:auto;padding:24px}h1{margin:0 0 4px;font-size:2rem}h2{margin:26px 0 10px;font-size:1.18rem}p{margin:7px 0}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(280px,390px) 1fr;gap:22px;align-items:start}.panel{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--panel)}label{display:block;font-weight:650;margin-top:12px}input{width:100%;padding:7px;border:1px solid var(--line);border-radius:7px;font:inherit}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cards{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:10px}.card{border:1px solid var(--line);border-radius:10px;background:#fff;padding:11px}.card b{display:block;font-size:1.28rem}.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}table{border-collapse:collapse;width:100%;background:#fff}td,th{border:1px solid var(--line);padding:7px 9px;text-align:left}th{background:#eef2f5}svg{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px}.small{font-size:.88rem}code{background:#eef2f5;padding:1px 4px;border-radius:4px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>CornerClamp 90</h1>
+<p class="muted">Offline sizing and miter-tolerance companion for the cam-lock right-angle and picture-frame assembly jig. All calculations run locally in this file; there are no network dependencies.</p>
+<div class="grid">
+<section class="panel" aria-label="inputs">
+<h2 style="margin-top:0">Inputs</h2>
+<label for="thickness">Board thickness (mm)</label><input id="thickness" type="number" min="1" max="60" step="0.1" value="18">
+<div class="row"><div><label for="stockWidth">Frame stock width (mm)</label><input id="stockWidth" type="number" min="5" max="120" step="0.1" value="32"></div><div><label for="sideLength">Frame side length (mm)</label><input id="sideLength" type="number" min="50" max="1000" step="1" value="300"></div></div>
+<div class="row"><div><label for="errorA">Miter A angle error (deg)</label><input id="errorA" type="number" min="-3" max="3" step="0.01" value="0.08"></div><div><label for="errorB">Miter B angle error (deg)</label><input id="errorB" type="number" min="-3" max="3" step="0.01" value="-0.04"></div></div>
+<div class="row"><div><label for="clearance">Printed sliding clearance / side (mm)</label><input id="clearance" type="number" min="0.05" max="0.6" step="0.01" value="0.20"></div><div><label for="kerf">Saw kerf allowance (mm)</label><input id="kerf" type="number" min="0" max="5" step="0.05" value="0"></div></div>
+<p class="small muted">Positive miter error opens the included corner beyond 90°. Opposite signed errors can cancel; same signed errors accumulate.</p>
+</section>
+<section>
+<div class="cards">
+<div class="card"><span>Thickness support</span><b id="support">—</b><span class="small muted">10–30 mm design range</span></div>
+<div class="card"><span>Pad tongue centerline</span><b id="padHeight">—</b><span class="small muted">continuous vertical slot</span></div>
+<div class="card"><span>Corner angle</span><b id="cornerAngle">—</b><span class="small muted">after both miter errors</span></div>
+<div class="card"><span>Estimated miter gap</span><b id="miterGap">—</b><span class="small muted">at stock outer edge</span></div>
+</div>
+<h2>Live fitting summary</h2>
+<table><tbody id="summary"></tbody></table>
+</section>
+</div>
+<h2>Mechanism layout</h2>
+<svg viewBox="0 0 720 360" role="img" aria-label="Simplified CornerClamp 90 mechanism diagram">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8Z" fill="#5f6d7d"/></marker></defs>
+<path d="M60 300 L400 300 L400 245 L245 245 L245 60 L60 60 Z" fill="#e6bd72" stroke="#7a5520" stroke-width="2"/>
+<path d="M205 215 L400 215 L400 245 L274 245 L245 274 L245 400 L215 400 L215 215 Z" transform="translate(0,-155)" fill="#d89d44" stroke="#7a5520" stroke-width="1.5"/>
+<line x1="274" y1="90" x2="245" y2="119" stroke="#a52d2d" stroke-width="4"/><text x="278" y="104" fill="#a52d2d">45° glue relief</text>
+<g id="wedgeGlyph"><rect x="300" y="172" width="88" height="24" rx="3" fill="#6ba4d9" stroke="#284f78" stroke-width="2"/><polygon points="388,172 418,196 388,196" fill="#4f86c6" stroke="#284f78" stroke-width="2"/><rect x="288" y="177" width="12" height="14" fill="#f6f8fa" stroke="#284f78"/></g>
+<circle cx="445" cy="184" r="20" fill="#d66" stroke="#722" stroke-width="2"/><circle cx="445" cy="184" r="5" fill="#fff" stroke="#722"/><rect x="456" y="178" width="94" height="12" rx="5" fill="#d66" stroke="#722"/>
+<line x1="405" y1="160" x2="433" y2="176" stroke="#5f6d7d" marker-end="url(#arrow)"/><text x="386" y="150" class="small">cam throw <tspan id="svgThrow">7.0</tspan> mm</text>
+<text x="70" y="330">L-frame footprint: 132 × 132 mm (fits 180 × 180 bed)</text><text x="70" y="80">reference fence</text>
+</svg>
+<h2>Design constants</h2>
+<table><thead><tr><th>Feature</th><th>Nominal value</th><th>Reason</th></tr></thead><tbody>
+<tr><td>Channel width</td><td>12.0 mm</td><td>Rigid guide channel for each sliding wedge block</td></tr>
+<tr><td>Default wedge width</td><td>11.6 mm</td><td>0.20 mm per-side printed sliding clearance</td></tr>
+<tr><td>Cam bore / pivot boss</td><td>6.4 mm / 6.0 mm</td><td>0.40 mm diametral printed clearance</td></tr>
+<tr><td>Cam eccentricity</td><td>3.5 mm</td><td>7.0 mm total throw, threaded-fastener-free locking</td></tr>
+<tr><td>Minimum modeled wall</td><td>2.4 mm</td><td>Six 0.4 mm extrusion widths or equivalent conservative FDM wall</td></tr>
+</tbody></table>
+<h2>Interpretation notes</h2>
+<p class="small">The gap estimate is a first-order layout aid: <code>gap ≈ stock width × tan(errorA + errorB)</code>. Kerf is reported separately as a per-end length compensation because it affects cutting length rather than the angular opening. These estimates are not a substitute for dry-fitting and measuring real stock. The pad-height recommendation places the tongue centerline so the 20 mm pad face overlaps the board edge with additional bearing above the midline. Always verify the printed fit on scrap before clamping a glue-up.</p>
+<p class="small muted">This is a procedural design prototype and sizing companion. It does not claim that the design has been printed or tested on physical hardware.</p>
+</main>
+<script>
+(()=>{
+'use strict';
+const C={minBoard:10,maxBoard:30,slotBottom:6,slotTop:30,tongueThickness:4,padFaceHeight:20,channelWidth:12,camThrow:7,pivotDia:6,camBore:6.4,bed:180,frame:132};
+const $=id=>document.getElementById(id);
+const inputs=['thickness','stockWidth','sideLength','errorA','errorB','clearance','kerf'].map($);
+const fmt=(n,d=2)=>`${n.toFixed(d)} mm`;
+function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
+function calc(){
+ const [thickness,stockWidth,sideLength,errorA,errorB,clearance,kerf]=inputs.map(x=>Number(x.value)||0);
+ const supported=thickness>=C.minBoard&&thickness<=C.maxBoard;
+ const centerMin=C.slotBottom+C.tongueThickness/2, centerMax=C.slotTop-C.tongueThickness/2;
+ const padCenter=clamp(thickness*0.55+3,centerMin,centerMax);
+ const angleError=errorA+errorB, corner=90+angleError;
+ const gap=stockWidth*Math.tan(Math.abs(angleError)*Math.PI/180);
+ const kerfPerEnd=kerf/2;
+ const wedgeWidth=C.channelWidth-2*clearance;
+ const camClear=C.camBore-C.pivotDia;
+ const closure=4*stockWidth*Math.tan(Math.abs(angleError)*Math.PI/180);
+ $('support').textContent=supported?'Supported':'Outside range';
+ $('support').className=supported?'ok':'bad';
+ $('padHeight').textContent=fmt(padCenter,1);
+ $('cornerAngle').textContent=`${corner.toFixed(2)}°`;
+ $('cornerAngle').className=Math.abs(angleError)<=0.1?'ok':'';
+ $('miterGap').textContent=fmt(gap,2);
+ $('miterGap').className=gap<=0.2?'ok':gap<=0.6?'':'bad';
+ $('svgThrow').textContent=C.camThrow.toFixed(1);
+ const rows=[
+  ['Recommended wedge width at entered clearance',fmt(wedgeWidth),clearance>=0.15&&clearance<=0.35?'PASS':'CHECK'],
+  ['Cam bore diametral clearance',fmt(camClear),camClear>=0.25&&camClear<=0.6?'PASS':'FAIL'],
+  ['Pad face vertical coverage at recommendation',`${fmt(padCenter-C.padFaceHeight/2,1)} to ${fmt(padCenter+C.padFaceHeight/2,1)}`,padCenter-C.padFaceHeight/2<=thickness&&padCenter+C.padFaceHeight/2>=0?'PASS':'CHECK'],
+  ['Four-corner accumulated width-scale error',fmt(closure,2),closure<=0.8?'PASS':'CHECK'],
+  ['Suggested kerf compensation per mitered end',fmt(kerfPerEnd,2),kerfPerEnd<=1?'PASS':'CHECK'],
+  ['Largest generated-part bed requirement',`${C.frame} × ${C.frame} mm`,C.frame<=C.bed?'PASS':'FAIL'],
+  ['Nominal frame side length input',fmt(sideLength,0),sideLength>=50?'PASS':'CHECK']
+ ];
+ $('summary').innerHTML=rows.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td class="${r[2]==='PASS'?'ok':'bad'}">${r[2]}</td></tr>`).join('');
+}
+inputs.forEach(x=>x.addEventListener('input',calc));calc();
+})();
+</script>
+</body>
+</html>
