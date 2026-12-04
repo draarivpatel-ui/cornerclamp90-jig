@@ -1,6 +1,10 @@
 import { createHash } from 'node:crypto';
 import { Mesh, analyzeMesh, triangleNormal } from './geometry.mjs';
 
+function canonicalNormalComponent(value) {
+  return Math.abs(value) < 1e-12 ? 0 : value;
+}
+
 export function meshToBinarySTL(mesh, headerText = 'CornerClamp 90 procedural binary STL') {
   const header = Buffer.alloc(80, 0x20);
   header.write(headerText.slice(0, 79), 0, 'ascii');
@@ -12,7 +16,7 @@ export function meshToBinarySTL(mesh, headerText = 'CornerClamp 90 procedural bi
     const b = mesh.vertices[tri[1]];
     const c = mesh.vertices[tri[2]];
     const n = triangleNormal(a, b, c);
-    for (const value of n) { body.writeFloatLE(value, offset); offset += 4; }
+    for (const value of n) { body.writeFloatLE(canonicalNormalComponent(value), offset); offset += 4; }
     for (const point of [a, b, c]) {
       for (const value of point) { body.writeFloatLE(value, offset); offset += 4; }
     }

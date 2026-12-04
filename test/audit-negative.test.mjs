@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { auditDesign } from '../src/audit.mjs';
+import { auditDesign, REQUIRED_PARTS } from '../src/audit.mjs';
 import { DEFAULT_PARAMS } from '../src/params.mjs';
 
 function mutableParams() {
@@ -71,4 +71,22 @@ test('audit rejects threaded-fastener dependence or missing STL set', () => {
   assert.equal(report.pass, false);
   assert.ok(ids.has('threaded-fastener-free'));
   assert.ok(ids.has('required-stl-files'));
+});
+
+test('audit rejects inward-oriented negative-volume mesh winding', () => {
+  const inspections = new Map();
+  for (const file of REQUIRED_PARTS) {
+    inspections.set(file, {
+      triangles: 300,
+      nonmanifoldEdges: 0,
+      boundaryEdges: 0,
+      degenerateTriangles: 0,
+      signedVolume: 100,
+      bounds: { size: [20, 20, 20] }
+    });
+  }
+  inspections.get('frame.stl').signedVolume = -100;
+  const report = auditDesign(mutableParams(), inspections);
+  assert.equal(report.pass, false);
+  assert.ok(failingIds(report).has('positive-volume-frame.stl'));
 });

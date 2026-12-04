@@ -141,7 +141,7 @@
     {
       "file": "frame.stl",
       "bytes": 32684,
-      "sha256": "9fce7649fba47386b43b1dbf20dedf1c319810767f1c58629643a83798b19a8d",
+      "sha256": "4d52cec2c939f45dd0b187677543bf860b27cb81e5a0989489e550fff40316f5",
       "triangles": 652,
       "vertices": 348,
       "bounds": {
@@ -165,7 +165,7 @@
     {
       "file": "sliding_wedge_block.stl",
       "bytes": 4084,
-      "sha256": "fba1d67aeb6dcde2455b6142379f938e3a94200613516495d3659c88692277ab",
+      "sha256": "93c5b650e78ba5102b3dbb5a011f5552b0085d76047996efacdf7b8e11cfa0eb",
       "triangles": 80,
       "vertices": 52,
       "bounds": {
@@ -189,7 +189,7 @@
     {
       "file": "cam_lock_lever.stl",
       "bytes": 35884,
-      "sha256": "5e30dae846a969df0a8607c32f9d3f737a8aa5da594a51478a02b88094180e56",
+      "sha256": "a170aa8901c6bf42a3b58d4a10881f68b527d493cc9afc83700ddbec2abae628",
       "triangles": 716,
       "vertices": 362,
       "bounds": {

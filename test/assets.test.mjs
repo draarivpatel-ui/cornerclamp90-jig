@@ -25,10 +25,16 @@ test('offline calculator has no external network dependencies', () => {
   assert.match(html, /maxBoard:30/);
   assert.match(html, /camThrow:7/);
   assert.match(html, /stock width × tan/);
+  assert.match(html, /<h1>CornerClamp 90<\/h1>\s*<div class="grid">/);
+  assert.match(html, /@media\(max-width:420px\)/);
+  assert.match(html, /table-layout:fixed/);
+  assert.match(html, /overflow-wrap:anywhere/);
 });
 
-test('OpenSCAD critical parameters match generator constants', () => {
-  const scad = read('scad/cornerclamp90.scad');
+test('OpenSCAD critical parameters and reference structure match generator constants', () => {
+  const scadFile = readFileSync(join(root, 'scad/cornerclamp90.scad'));
+  assert.equal(scadFile.subarray(0, 3).equals(Buffer.from([0xef, 0xbb, 0xbf])), false, 'UTF-8 BOM');
+  const scad = scadFile.toString('utf8');
   for (const pattern of [
     /board_min_thickness = 10/,
     /board_max_thickness = 30/,
@@ -37,15 +43,25 @@ test('OpenSCAD critical parameters match generator constants', () => {
     /channel_width = 12/,
     /wedge_width = 11\.6/,
     /wedge_slot_width = 6/,
+    /wedge_cheek_height = 33\.6/,
+    /wedge_rear_ramp_height = 20/,
     /pad_tongue_width = 5\.6/,
+    /pad_leaf_width = 4/,
+    /pad_leaf_thickness = 2\.5/,
     /cam_bore_diameter = 6\.4/,
     /cam_eccentricity = 3\.5/,
     /printer_bed_x = 180/,
     /printer_bed_y = 180/
   ]) assert.match(scad, pattern);
   assert.match(scad, /module sliding_wedge_block/);
+  assert.match(scad, /module pad_slot_side_cheeks/);
   assert.match(scad, /module cam_lock_lever/);
   assert.match(scad, /module reference_fence/);
+  assert.match(scad, /cube\(\[rail_length,rail_width,rail_height\], center=true\)/);
+  assert.match(scad, /cube\(\[rail_width,rail_length,rail_height\], center=true\)/);
+  assert.match(scad, /cube\(\[3,5,10\], center=true\)/);
+  assert.match(scad, /translate\(\[x_pivot\[0\],x_pivot\[1\],base_thickness\]\) cam_lock_lever\(\)/);
+  assert.doesNotMatch(scad, /base_thickness\+pivot_boss_height\]\) cam_lock_lever/);
 });
 
 test('MakerWorld draft has mandatory real-photo gate and no fake print claim', () => {

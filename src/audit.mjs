@@ -217,9 +217,9 @@ export function auditDesign(params = DEFAULT_PARAMS, inspections = new Map()) {
     ));
     checks.push(check(
       `positive-volume-${file}`,
-      Math.abs(info.signedVolume) > 10,
-      `${file} encloses non-trivial positive-volume solid geometry`,
-      `${Math.abs(info.signedVolume).toFixed(1)} mm^3 signed mesh sum`,
+      info.signedVolume > 10,
+      `${file} encloses non-trivial positive-volume solid geometry with outward-oriented winding`,
+      `${info.signedVolume.toFixed(1)} mm^3 signed mesh sum`,
       '> 10 mm^3'
     ));
     checks.push(check(

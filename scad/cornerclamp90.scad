@@ -33,12 +33,13 @@ wedge_nose_length = 12;
 wedge_width = 11.6;
 wedge_base_height = 6;
 wedge_body_height = 26;
-wedge_cheek_height = 32;
+wedge_cheek_height = 33.6;
 wedge_cheek_width = 2.8;
 wedge_carriage_depth = 10;
 wedge_slot_width = 6;
 wedge_slot_bottom_z = 6;
 wedge_slot_top_z = 30;
+wedge_rear_ramp_height = 20;
 
 pad_face_width = 24;
 pad_face_height = 20;
@@ -47,6 +48,8 @@ pad_tongue_length = 9.2;
 pad_tongue_embed = 0.8;
 pad_tongue_width = 5.6;
 pad_tongue_thickness = 4;
+pad_leaf_width = 4;
+pad_leaf_thickness = 2.5;
 
 cam_bore_diameter = 6.4;
 cam_outer_radius = 11;
@@ -81,12 +84,12 @@ module reference_fence() {
 module guide_rails() {
   rail_center = rail_start + rail_length/2;
   rail_offset = channel_width/2 + rail_width/2;
-  z = base_thickness;
+  z = base_thickness + rail_height/2;
   for (side=[-1,1]) {
     translate([rail_center, channel_center + side*rail_offset, z])
-      cube([rail_length,rail_width,rail_height], center=false);
+      cube([rail_length,rail_width,rail_height], center=true);
     translate([channel_center + side*rail_offset, rail_center, z])
-      cube([rail_width,rail_length,rail_height], center=false);
+      cube([rail_width,rail_length,rail_height], center=true);
   }
 }
 
@@ -109,32 +112,46 @@ module frame() {
   }
 }
 
+module pad_slot_side_cheeks() {
+  cheek_y = wedge_slot_width/2 + wedge_cheek_width/2;
+  cheek_height = wedge_cheek_height - wedge_base_height;
+  for (side=[-1,1]) {
+    translate([wedge_carriage_depth/2, side*cheek_y, wedge_base_height + cheek_height/2])
+      cube([wedge_carriage_depth, wedge_cheek_width, cheek_height], center=true);
+  }
+}
+
 module sliding_wedge_block() {
-  difference() {
-    union() {
-      cube([wedge_body_length,wedge_width,wedge_base_height]);
-      translate([wedge_carriage_depth-eps,0,wedge_base_height])
-        cube([wedge_body_length-wedge_carriage_depth+2*eps,wedge_width,wedge_body_height-wedge_base_height]);
-      translate([wedge_body_length-eps,wedge_width,0])
-        rotate([90,0,0])
-          linear_extrude(height=wedge_width)
-            polygon([[0,wedge_base_height],[wedge_nose_length,wedge_base_height],[0,20]]);
-      translate([wedge_body_length-16,0,wedge_body_height])
-        cube([16,wedge_width,3]);
-    }
+  union() {
+    translate([wedge_body_length/2,0,wedge_base_height/2])
+      cube([wedge_body_length,wedge_width,wedge_base_height], center=true);
+    translate([wedge_carriage_depth + (wedge_body_length-wedge_carriage_depth)/2 + 0.1,0,wedge_base_height + (wedge_body_height-wedge_base_height)/2])
+      cube([wedge_body_length-wedge_carriage_depth+0.4,wedge_width,wedge_body_height-wedge_base_height], center=true);
+    translate([wedge_body_length-0.2,wedge_width/2,0])
+      rotate([90,0,0])
+        linear_extrude(height=wedge_width)
+          polygon([[0,wedge_base_height],[wedge_nose_length+0.2,wedge_base_height],[0,wedge_rear_ramp_height]]);
+    translate([wedge_body_length-7.8,0,wedge_body_height+1.5])
+      cube([16,wedge_width,3], center=true);
     // Continuous vertical pad slot. Height positioning is friction/detent indexed in use.
-    translate([-eps,(wedge_width-wedge_slot_width)/2,wedge_slot_bottom_z])
-      cube([wedge_carriage_depth+eps,wedge_slot_width,wedge_slot_top_z-wedge_slot_bottom_z]);
+    pad_slot_side_cheeks();
+    translate([wedge_carriage_depth/2,0,wedge_cheek_height-1.2])
+      cube([wedge_carriage_depth,wedge_width,3], center=true);
   }
 }
 
 module clamp_pad() {
   union() {
-    cube([pad_face_thickness,pad_face_width,pad_face_height]);
-    translate([pad_face_thickness-pad_tongue_embed,(pad_face_width-pad_tongue_width)/2,pad_face_height/2-pad_tongue_thickness/2])
-      cube([pad_tongue_length,pad_tongue_width,pad_tongue_thickness]);
-    translate([pad_face_thickness-pad_tongue_embed,(pad_face_width-4)/2,pad_face_height/2+pad_tongue_thickness/2-0.2])
-      cube([pad_tongue_length*0.72,4,2.5]);
+    translate([pad_face_thickness/2,0,pad_face_height/2])
+      cube([pad_face_thickness,pad_face_width,pad_face_height], center=true);
+    translate([pad_face_thickness+pad_tongue_length/2-pad_tongue_embed,0,pad_face_height/2])
+      cube([pad_tongue_length,pad_tongue_width,pad_tongue_thickness], center=true);
+    translate([pad_face_thickness+pad_tongue_length*0.36,0,pad_face_height/2+pad_tongue_thickness/2+pad_leaf_thickness/2-0.2])
+      cube([pad_tongue_length*0.72,pad_leaf_width,pad_leaf_thickness], center=true);
+    for (side=[-1,1]) {
+      translate([1.5,side*(pad_face_width/2-2.5),pad_face_height/2])
+        cube([3,5,10], center=true);
+    }
   }
 }
 
@@ -159,12 +176,12 @@ module cam_lock_lever() {
 module assembly() {
   color("#d9a441") frame();
   // Print two each of the wedge, cam, and pad. These illustrative positions show use on both axes.
-  color("#4f86c6") translate([66,12,base_thickness]) sliding_wedge_block();
-  color("#4f86c6") translate([12,66,base_thickness]) rotate([0,0,90]) sliding_wedge_block();
-  color("#c65050") translate([x_pivot[0],x_pivot[1],base_thickness+pivot_boss_height]) cam_lock_lever();
-  color("#c65050") translate([y_pivot[0],y_pivot[1],base_thickness+pivot_boss_height]) rotate([0,0,90]) cam_lock_lever();
-  color("#66aa66") translate([57.8,12,base_thickness+9]) rotate([0,0,180]) clamp_pad();
-  color("#66aa66") translate([12,57.8,base_thickness+9]) rotate([0,0,-90]) clamp_pad();
+  color("#4f86c6") translate([66,channel_center,base_thickness]) sliding_wedge_block();
+  color("#4f86c6") translate([channel_center,66,base_thickness]) rotate([0,0,90]) sliding_wedge_block();
+  color("#c65050") translate([x_pivot[0],x_pivot[1],base_thickness]) cam_lock_lever();
+  color("#c65050") translate([y_pivot[0],y_pivot[1],base_thickness]) rotate([0,0,90]) cam_lock_lever();
+  color("#66aa66") translate([62,channel_center,base_thickness+9]) clamp_pad();
+  color("#66aa66") translate([channel_center,62,base_thickness+9]) rotate([0,0,90]) clamp_pad();
 }
 
 if (part == "frame") frame();

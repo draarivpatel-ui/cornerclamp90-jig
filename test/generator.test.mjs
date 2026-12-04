@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { generate } from '../src/generate.mjs';
 import { auditDirectory } from '../src/audit.mjs';
 import { inspectBinarySTL } from '../src/stl.mjs';
@@ -57,6 +58,15 @@ test('generator is byte-for-byte deterministic across independent runs', () => {
   }
 });
 
+test('tracked dist artifacts match canonical generator output', () => {
+  const dir = tempDir();
+  const manifest = generate(dir);
+  const root = fileURLToPath(new URL('..', import.meta.url));
+  for (const name of [...manifest.parts.map((part) => part.file), 'manifest.json']) {
+    assert.deepEqual(readFileSync(join(root, 'dist', name)), readFileSync(join(dir, name)), name);
+  }
+});
+
 test('strict audit passes generated output with zero failures', () => {
   const dir = tempDir();
   generate(dir);
@@ -75,9 +85,45 @@ test('every generated STL is binary, watertight, positive-volume, and bed-sized'
     assert.equal(info.nonmanifoldEdges, 0, part.file);
     assert.equal(info.boundaryEdges, 0, part.file);
     assert.equal(info.degenerateTriangles, 0, part.file);
-    assert.ok(Math.abs(info.signedVolume) > 10, part.file);
+    assert.ok(info.signedVolume > 10, part.file);
     assert.ok(info.bounds.size[0] <= DEFAULT_PARAMS.printer.bedX, part.file);
     assert.ok(info.bounds.size[1] <= DEFAULT_PARAMS.printer.bedY, part.file);
+  }
+});
+
+test('binary STL facet normals are canonical unit vectors aligned with winding', () => {
+  const dir = tempDir();
+  const manifest = generate(dir);
+  for (const part of manifest.parts) {
+    const bytes = readFileSync(join(dir, part.file));
+    const count = bytes.readUInt32LE(80);
+    let offset = 84;
+    for (let i = 0; i < count; i++) {
+      const normal = [bytes.readFloatLE(offset), bytes.readFloatLE(offset + 4), bytes.readFloatLE(offset + 8)];
+      offset += 12;
+      const points = [];
+      for (let v = 0; v < 3; v++) {
+        points.push([bytes.readFloatLE(offset), bytes.readFloatLE(offset + 4), bytes.readFloatLE(offset + 8)]);
+        offset += 12;
+      }
+      offset += 2;
+      const u = points[1].map((value, axis) => value - points[0][axis]);
+      const v = points[2].map((value, axis) => value - points[0][axis]);
+      const cross = [
+        u[1] * v[2] - u[2] * v[1],
+        u[2] * v[0] - u[0] * v[2],
+        u[0] * v[1] - u[1] * v[0]
+      ];
+      const length = Math.hypot(...cross);
+      const expected = cross.map((value) => value / length);
+      const dot = normal[0] * expected[0] + normal[1] * expected[1] + normal[2] * expected[2];
+      assert.ok(Math.abs(Math.hypot(...normal) - 1) < 1e-6, `${part.file} triangle ${i} normal length`);
+      assert.ok(dot > 0.999999, `${part.file} triangle ${i} normal alignment`);
+      for (const component of normal) {
+        assert.equal(Object.is(component, -0), false, `${part.file} triangle ${i} negative zero normal`);
+        assert.equal(component !== 0 && Math.abs(component) < 1e-12, false, `${part.file} triangle ${i} subcanonical normal noise`);
+      }
+    }
   }
 });
 
