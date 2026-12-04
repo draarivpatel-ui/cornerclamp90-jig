@@ -1,238 +1,233 @@
 {
-  "schemaVersion": 1,
-  "generatedBy": "CornerClamp 90 pure-Node generator",
-  "units": "mm",
-  "deterministic": true,
-  "parameters": {
-    "schemaVersion": 1,
-    "units": "mm",
-    "product": "CornerClamp 90",
-    "board": {
-      "minThickness": 10,
-      "maxThickness": 30
-    },
-    "printer": {
-      "nozzleDiameter": 0.4,
-      "layerHeight": 0.2,
-      "minWallThickness": 2.4,
-      "bedX": 180,
-      "bedY": 180,
-      "slidingClearancePerSide": 0.2
-    },
-    "frame": {
-      "armLength": 132,
-      "armWidth": 36,
-      "baseThickness": 6,
-      "fenceInnerX": 36,
-      "fenceInnerY": 36,
-      "fenceWidth": 9,
-      "fenceHeight": 15,
-      "fenceStart": 44,
-      "chamferLeg": 8,
-      "railLength": 74,
-      "railStart": 48,
-      "railWidth": 3,
-      "railHeight": 3,
-      "channelCenter": 18,
-      "channelWidth": 12,
-      "pivotBossDiameter": 6,
-      "pivotBossHeight": 9,
-      "xPivot": [
-        126,
-        18
+  "derived": {
+    "camBoreClearanceMm": 0.4,
+    "camMinimumWallMm": 4.3,
+    "camThrowMm": 7.0,
+    "channelClearancePerSideMm": 0.2,
+    "fenceOutlineMm": [
+      [
+        27.0,
+        27.0
       ],
-      "yPivot": [
-        18,
-        126
+      [
+        132.0,
+        27.0
+      ],
+      [
+        132.0,
+        36.0
+      ],
+      [
+        44.0,
+        36.0
+      ],
+      [
+        36.0,
+        44.0
+      ],
+      [
+        36.0,
+        132.0
+      ],
+      [
+        27.0,
+        132.0
       ]
-    },
-    "wedge": {
-      "bodyLength": 38,
-      "noseLength": 12,
-      "width": 11.6,
-      "baseHeight": 6,
-      "bodyHeight": 26,
-      "cheekHeight": 33.6,
-      "cheekWidth": 2.8,
-      "carriageDepth": 10,
-      "slotWidth": 6,
-      "slotBottomZ": 6,
-      "slotTopZ": 30,
-      "rearRampHeight": 20,
-      "minimumTravel": 18
-    },
-    "pad": {
-      "faceWidth": 24,
-      "faceHeight": 20,
-      "faceThickness": 4,
-      "tongueLength": 9.2,
-      "tongueEmbed": 0.8,
-      "tongueWidth": 5.6,
-      "tongueThickness": 4,
-      "leafWidth": 4,
-      "leafThickness": 2.5
+    ],
+    "padInsertionEndClearanceMm": 2.0,
+    "padMinimumBaseClearanceMm": 0.5,
+    "padSlotClearancePerSideMm": 0.2,
+    "padToGuideRailClearancePerSideMm": 0.5,
+    "wedgeTravelMm": 10.0
+  },
+  "deterministic": true,
+  "generatedBy": "CornerClamp 90 manifold3d boolean generator",
+  "parameters": {
+    "board": {
+      "maxThickness": 30.0,
+      "minThickness": 10.0
     },
     "cam": {
       "boreDiameter": 6.4,
-      "outerRadius": 11,
       "eccentricity": 3.5,
-      "thickness": 8,
-      "handleLength": 48,
-      "handleWidth": 10,
-      "gripRadius": 5,
-      "requiredLockingStroke": 5
+      "gripRadius": 5.0,
+      "handleLength": 48.0,
+      "handleWidth": 10.0,
+      "outerRadius": 11.0,
+      "requiredLockingStroke": 5.0,
+      "thickness": 8.0
     },
-    "mechanism": {
-      "fastenerFree": true,
-      "copiesPerStation": 2,
-      "miterNominalDegrees": 45
+    "frame": {
+      "armLength": 132.0,
+      "armWidth": 36.0,
+      "baseThickness": 6.0,
+      "chamferLeg": 8.0,
+      "channelCenter": 18.0,
+      "channelWidth": 12.0,
+      "embedDepth": 1.0,
+      "fenceHeight": 15.0,
+      "fenceInnerX": 36.0,
+      "fenceInnerY": 36.0,
+      "fenceStart": 44.0,
+      "fenceWidth": 9.0,
+      "pivotBossDiameter": 6.0,
+      "pivotBossHeight": 9.0,
+      "railHeight": 3.0,
+      "railLength": 74.0,
+      "railStart": 48.0,
+      "railWidth": 3.0,
+      "xPivot": [
+        126.0,
+        18.0
+      ],
+      "yPivot": [
+        18.0,
+        126.0
+      ]
     },
     "mesh": {
-      "circleSegments": 64,
-      "keyPrecision": 6
-    }
-  },
-  "derived": {
-    "camBoreClearance": 0.40000000000000036,
-    "camMinimumWall": 4.3,
-    "camThrow": 7,
-    "channelClearancePerSide": 0.20000000000000018,
-    "padSlotClearancePerSide": 0.20000000000000018,
-    "padContactEnvelope": {
-      "minCenter": 8,
-      "maxCenter": 28,
-      "lowestCoverage": -2,
-      "highestCoverage": 38,
-      "continuityGap": 0
+      "circleSegments": 64
     },
-    "chamferAngleDegrees": 45,
-    "fenceOutline": [
-      [
-        27,
-        27
-      ],
-      [
-        132,
-        27
-      ],
-      [
-        132,
-        36
-      ],
-      [
-        44,
-        36
-      ],
-      [
-        36,
-        44
-      ],
-      [
-        36,
-        132
-      ],
-      [
-        27,
-        132
-      ]
-    ]
+    "pad": {
+      "faceHeight": 10.0,
+      "faceThickness": 4.0,
+      "faceWidth": 11.0,
+      "maximumLiftAboveFrameMm": 10.5,
+      "minimumLiftAboveFrameMm": 0.5,
+      "nominalAxialClearanceMm": 0.2,
+      "tongueBottomZ": 6.0,
+      "tongueEmbed": 0.8,
+      "tongueLength": 11.0,
+      "tongueThickness": 4.0,
+      "tongueWidth": 5.6
+    },
+    "printer": {
+      "bedX": 180.0,
+      "bedY": 180.0,
+      "layerHeight": 0.2,
+      "minWallThickness": 2.4,
+      "nozzleDiameter": 0.4,
+      "slidingClearancePerSide": 0.2
+    },
+    "product": "CornerClamp 90",
+    "schemaVersion": 2,
+    "units": "mm",
+    "wedge": {
+      "baseHeight": 4.0,
+      "carriageDepth": 12.0,
+      "carriageTopZ": 23.0,
+      "length": 54.0,
+      "rearBodyEndX": 42.0,
+      "rearBodyStartX": 11.0,
+      "rearBodyTopZ": 14.0,
+      "slotFloorZ": 4.5,
+      "slotWidth": 6.0,
+      "tailEndX": 54.0,
+      "tailStartX": 40.0,
+      "tailTopZ": 14.0,
+      "travelMaxX": 68.0,
+      "travelMinX": 58.0,
+      "width": 11.6
+    }
   },
   "parts": [
     {
+      "bounds": {
+        "max": [
+          132.0,
+          132.0,
+          21.0
+        ],
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          132.0,
+          132.0,
+          21.0
+        ]
+      },
+      "bytes": 32284,
       "file": "frame.stl",
-      "bytes": 32684,
-      "sha256": "4d52cec2c939f45dd0b187677543bf860b27cb81e5a0989489e550fff40316f5",
-      "triangles": 652,
-      "vertices": 348,
-      "bounds": {
-        "min": [
-          0,
-          0,
-          0
-        ],
-        "max": [
-          132,
-          132,
-          21
-        ],
-        "size": [
-          132,
-          132,
-          21
-        ]
-      }
+      "sha256": "d7934081101bbc177c60d034e64cb3e408aff2df7ffbff05ef7b2571753e256c",
+      "triangles": 644,
+      "vertices": 324
     },
     {
-      "file": "sliding_wedge_block.stl",
+      "bounds": {
+        "max": [
+          54.0,
+          11.6,
+          23.0
+        ],
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          54.0,
+          11.6,
+          23.0
+        ]
+      },
       "bytes": 4084,
-      "sha256": "93c5b650e78ba5102b3dbb5a011f5552b0085d76047996efacdf7b8e11cfa0eb",
+      "file": "sliding_wedge_block.stl",
+      "sha256": "5a2de72e8ade2f01ce9b685d1880adbfe48ba478123c5b5a7ce985a712f4f206",
       "triangles": 80,
-      "vertices": 52,
-      "bounds": {
-        "min": [
-          0,
-          -5.800000000000001,
-          0
-        ],
-        "max": [
-          50,
-          5.800000000000001,
-          33.9
-        ],
-        "size": [
-          50,
-          11.600000000000001,
-          33.9
-        ]
-      }
+      "vertices": 42
     },
     {
+      "bounds": {
+        "max": [
+          72.699997,
+          22.0,
+          8.0
+        ],
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          72.699997,
+          22.0,
+          8.0
+        ]
+      },
+      "bytes": 30684,
       "file": "cam_lock_lever.stl",
-      "bytes": 35884,
-      "sha256": "a170aa8901c6bf42a3b58d4a10881f68b527d493cc9afc83700ddbec2abae628",
-      "triangles": 716,
-      "vertices": 362,
-      "bounds": {
-        "min": [
-          -7.5,
-          -11,
-          0
-        ],
-        "max": [
-          65.2,
-          11,
-          8
-        ],
-        "size": [
-          72.7,
-          22,
-          8
-        ]
-      }
+      "sha256": "6f985fb5a4be61baba7f30ffa995c39681b089bdb1a82483e7a860fc8de3fbff",
+      "triangles": 612,
+      "vertices": 306
     },
     {
-      "file": "clamp_pad.stl",
-      "bytes": 3084,
-      "sha256": "c542e4b48bc031d31635952115a72a4fdbf41347282cb79b18b65011eb5fbfdb",
-      "triangles": 60,
-      "vertices": 40,
       "bounds": {
-        "min": [
-          0,
-          -12,
-          0
-        ],
         "max": [
-          12.399999999999999,
-          12,
-          20
+          10.0,
+          11.0,
+          14.2
+        ],
+        "min": [
+          0.0,
+          0.0,
+          0.0
         ],
         "size": [
-          12.399999999999999,
-          24,
-          20
+          10.0,
+          11.0,
+          14.2
         ]
-      }
+      },
+      "bytes": 1584,
+      "file": "clamp_pad.stl",
+      "sha256": "7b71d0bcc3f974cfcf979f48855cdb1a5ecfd4ce04bbe7a62b02c9075634fda9",
+      "triangles": 30,
+      "vertices": 17
     }
-  ]
+  ],
+  "schemaVersion": 2,
+  "units": "mm"
 }

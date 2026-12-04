@@ -1,17 +1,17 @@
 # CornerClamp 90
 
-Parametric, zero-dependency, local-only geometry package for **CornerClamp 90 — Cam-Lock Right-Angle & Picture-Frame Assembly Jig**.
+Parametric local CAD package for **CornerClamp 90**, a cam-lock right-angle and picture-frame assembly jig.
 
-The design is a compact 90 degree woodworking assembly jig with:
+The v2 design corrects the audited mechanical and mesh defects in the first prototype:
 
-- an L-shaped frame and perpendicular reference fences;
-- a 45 degree inside glue-relief chamfer;
-- two identical threaded-fastener-free clamping stations;
-- sliding wedge blocks guided by printed rails;
-- eccentric cam-lock levers on integral printed pivot bosses;
-- continuous vertical clamp-pad slots covering 10–30 mm board thickness;
-- conservative FDM clearances and a minimum 2.4 mm modeled structural wall target;
-- separate parts designed to fit a 180 × 180 mm print bed.
+- every printable STL is a manifold3d boolean solid with one watertight shell;
+- the clamp pad is narrowed to 11 mm so it clears the continuous fences and guide rails by 0.5 mm per side;
+- the lowest pad position keeps 0.5 mm positive clearance above the frame while still overlapping 10 mm stock;
+- pad/frame and pad/wedge interference is probed at 10, 12, 18, 24, and 30 mm stock positions across wedge travel;
+- the pad prints as a flat plate with the tongue as an upward boss;
+- the wedge prints flat with an open-top vertical pad slot;
+- all supplied print orientations have zmin 0, zero unsupported horizontal underside area, zero over-45 unsupported area, and one connected first-layer island;
+- the former nonfunctional detent leaf and hidden pressure-face ribs are removed. The pad uses smooth sliding adjustment and **no detent action is claimed**.
 
 ## Status
 
@@ -19,9 +19,9 @@ This is a **procedural design prototype**. The repository contains generators, S
 
 ## Requirements
 
-- Node.js 18.17 or newer for generation, tests, and audits
-- OpenSCAD only if you want to inspect or customize the reference `.scad` model
-- No npm packages, CDN assets, network services, or external runtime dependencies
+- Python 3 with `numpy`, `manifold3d`, `trimesh`, and `shapely` for generation and mesh metrics
+- Node.js 18.17 or newer for tests and audits
+- OpenSCAD only for inspecting or modifying the reference model
 
 ## Quick start
 
@@ -31,82 +31,46 @@ npm run audit
 npm test
 ```
 
-Equivalent direct commands:
-
-```sh
-node src/generate.mjs
-node src/audit.mjs
-node --test
-```
-
-Generated binary STL files and `manifest.json` are written to `dist/`. Generation is deterministic: repeated runs with unchanged inputs produce identical bytes and SHA-256 hashes.
+Generated binary STL files, `manifest.json`, and byte-reproducible `dimensions.json` are written to `dist/`. Generation is deterministic: repeated runs with unchanged inputs produce identical bytes and SHA-256 hashes.
 
 ## Printable parts
 
-| File | Quantity for one jig | Function |
+| File | Quantity | Function |
 |---|---:|---|
-| `frame.stl` | 1 | L-frame, perpendicular reference fences, glue-relief chamfer, guide rails, and cam pivot bosses |
-| `sliding_wedge_block.stl` | 2 | Channel-guided clamping wedge with continuous vertical pad slot |
-| `cam_lock_lever.stl` | 2 | Eccentric printed cam lever; no threaded fastener required |
-| `clamp_pad.stl` | 2 | Replaceable pressure pad with sliding tongue and integral detent leaf |
+| `frame.stl` | 1 | L-frame, reference fences, guide rails, and cam pivot bosses |
+| `sliding_wedge_block.stl` | 2 | Channel-guided wedge with open-top vertical pad slot |
+| `cam_lock_lever.stl` | 2 | Eccentric printed cam lever |
+| `clamp_pad.stl` | 2 | Narrow pressure pad printed flat with an upward tongue boss |
 
 ## Mechanical design contract
 
-Nominal values are defined in `src/params.mjs` and mirrored in `scad/cornerclamp90.scad`:
-
-- board thickness range: 10–30 mm;
-- frame footprint: 132 × 132 mm;
-- guide channel: 12.0 mm;
-- wedge width: 11.6 mm, leaving 0.20 mm per side;
-- pad slot: 6.0 mm;
-- pad tongue: 5.6 mm, leaving 0.20 mm per side;
-- pivot boss: 6.0 mm diameter;
-- cam bore: 6.4 mm diameter, leaving 0.40 mm diametral clearance;
+- board thickness range: 10-30 mm;
+- frame footprint: 132 x 132 mm;
+- guide channel: 12.0 mm; wedge width: 11.6 mm;
+- pad width: 11.0 mm, giving 0.5 mm nominal clearance to the guide-rail/fence envelope;
+- pad lift envelope: 0.5-10.5 mm above the frame base;
+- pad slot: 6.0 mm; tongue: 5.6 mm, leaving 0.2 mm per side;
+- pivot boss: 6.0 mm; cam bore: 6.4 mm, leaving 0.40 mm diametral clearance;
 - cam eccentricity: 3.5 mm, providing 7.0 mm total throw;
-- minimum audited structural wall: 2.4 mm;
-- bed limit: 180 × 180 mm.
+- bed limit: 180 x 180 mm.
 
-The strict audit in `src/audit.mjs` checks these relationships plus watertight manifold topology, positive enclosed volume, degenerate triangles, required file presence, mesh density, and bed fit.
-
-## Offline sizing companion
-
-Open `index.html` directly in a browser. It is intentionally self-contained and has no external scripts, fonts, images, stylesheets, or network calls. It provides:
-
-- board-thickness support checks;
-- recommended clamp-pad tongue centerline;
-- sliding-fit dimensions for user-entered printer clearance;
-- signed two-cut miter error accumulation;
-- estimated outer-edge miter gap;
-- compact mechanism diagram and design constants.
-
-The calculator is a layout aid, not a substitute for measuring real stock and dry-fitting a printed assembly.
+`dimensions.json` records the exact artifact hashes, mesh metrics, print-orientation measurements, and all 15 collision probes. `npm run audit` fails if any probe has positive-volume interference or if the minimum clearance envelope regress.
 
 ## OpenSCAD model
 
-`scad/cornerclamp90.scad` is a parametric reference implementation with a `part` selector:
-
-- `assembly`
-- `frame`
-- `sliding_wedge_block`
-- `cam_lock_lever`
-- `clamp_pad`
-
-The pure Node generator is the deterministic source of the included binary STL files. The OpenSCAD model is provided for inspection, remixing, and user customization.
+`scad/cornerclamp90.scad` is a parametric inspection reference with an assembled use pose. The Python manifold3d generator is the deterministic source of the binary STLs.
 
 ## Repository layout
 
 ```text
-src/params.mjs       immutable design constants and derived mechanical formulas
-src/geometry.mjs     dependency-free mesh primitives and topology analysis
-src/stl.mjs          binary STL writer/parser and SHA-256 helpers
-src/parts.mjs        procedural printable-part construction
-src/generate.mjs     deterministic STL and manifest generator
-src/audit.mjs        strict mechanical, clearance, manifold, volume, and bed-fit audit
-scad/                parametric OpenSCAD reference source
-test/                deterministic node:test suite
-index.html           offline interactive sizing and miter-tolerance companion
-MAKERWORLD_LISTING.md gated draft listing copy
-dist/                generated binary STLs and manifest
+cad/generate_cornerclamp.py  canonical boolean generator
+src/generate.mjs             Node wrapper around the Python generator
+src/audit.mjs                strict artifact, printability, and collision audit
+scad/                        parametric OpenSCAD inspection source
+test/                        deterministic node:test regression suite
+index.html                   offline sizing and miter-tolerance companion
+MAKERWORLD_LISTING.md        gated draft listing copy
+dist/                        generated binary STLs, manifest, and dimensions.json
 ```
 
 ## MakerWorld publication boundary

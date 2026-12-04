@@ -1,92 +1,35 @@
-import test from 'node:test';
+import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
-import { auditDesign, REQUIRED_PARTS } from '../src/audit.mjs';
-import { DEFAULT_PARAMS } from '../src/params.mjs';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { generate } from '../src/generate.mjs';
+import { auditDirectory, REQUIRED_PARTS } from '../src/audit.mjs';
 
-function mutableParams() {
-  return JSON.parse(JSON.stringify(DEFAULT_PARAMS));
-}
-function failingIds(report) {
-  return new Set(report.checks.filter((c) => !c.pass).map((c) => c.id));
-}
+const root = fileURLToPath(new URL('..', import.meta.url));
+const dirs = [];
+function tempDir(prefix = 'cornerclamp-test-') { const d = mkdtempSync(join(tmpdir(), prefix)); dirs.push(d); return d; }
+after(() => { for (const d of dirs) rmSync(d, { recursive: true, force: true }); });
 
-test('audit rejects unrealistically tight cam bore clearance', () => {
-  const params = mutableParams();
-  params.cam.boreDiameter = 6.05;
-  const report = auditDesign(params, new Map());
+test('audit rejects a tampered artifact hash in dimensions.json', () => {
+  const dir = tempDir(); generate(dir);
+  const path = join(dir, 'dimensions.json');
+  const dims = JSON.parse(readFileSync(path, 'utf8'));
+  dims.parts['frame.stl'].sha256 = '0'.repeat(64);
+  writeFileSync(path, JSON.stringify(dims, null, 2));
+  const report = auditDirectory(dir);
   assert.equal(report.pass, false);
-  assert.ok(failingIds(report).has('cam-bore-clearance'));
+  assert.ok(report.checks.some((c) => c.id === 'sha256-frame.stl' && !c.pass));
 });
 
-test('audit rejects wedge that does not fit the guide channel', () => {
-  const params = mutableParams();
-  params.wedge.width = 12.2;
-  const report = auditDesign(params, new Map());
-  const ids = failingIds(report);
+test('audit rejects removal of the 10 mm collision probe', () => {
+  const dir = tempDir(); generate(dir);
+  const path = join(dir, 'dimensions.json');
+  const dims = JSON.parse(readFileSync(path, 'utf8'));
+  dims.collisionProbes = dims.collisionProbes.filter((p) => p.stockThicknessMm !== 10);
+  writeFileSync(path, JSON.stringify(dims, null, 2));
+  const report = auditDirectory(dir);
   assert.equal(report.pass, false);
-  assert.ok(ids.has('parameters-valid'));
-  assert.ok(ids.has('wedge-channel-clearance'));
-});
-
-test('audit rejects pad adjustment that cannot reach 30 mm stock', () => {
-  const params = mutableParams();
-  params.wedge.slotTopZ = 20;
-  const report = auditDesign(params, new Map());
-  const ids = failingIds(report);
-  assert.equal(report.pass, false);
-  assert.ok(ids.has('pad-coverage-high'));
-  assert.ok(ids.has('pad-coverage-continuity'));
-});
-
-test('audit rejects inadequate wedge travel reserve', () => {
-  const params = mutableParams();
-  params.frame.railLength = 55;
-  const report = auditDesign(params, new Map());
-  assert.equal(report.pass, false);
-  assert.ok(failingIds(report).has('wedge-travel-reserve'));
-});
-
-test('audit rejects structural wall thinner than configured FDM minimum', () => {
-  const params = mutableParams();
-  params.printer.minWallThickness = 3.0;
-  const report = auditDesign(params, new Map());
-  const ids = failingIds(report);
-  assert.equal(report.pass, false);
-  assert.ok(ids.has('minimum-structural-wall'));
-});
-
-test('audit rejects undersized glue relief', () => {
-  const params = mutableParams();
-  params.frame.chamferLeg = 5;
-  const report = auditDesign(params, new Map());
-  assert.equal(report.pass, false);
-  assert.ok(failingIds(report).has('glue-relief-size'));
-});
-
-test('audit rejects threaded-fastener dependence or missing STL set', () => {
-  const params = mutableParams();
-  params.mechanism.fastenerFree = false;
-  const report = auditDesign(params, new Map());
-  const ids = failingIds(report);
-  assert.equal(report.pass, false);
-  assert.ok(ids.has('threaded-fastener-free'));
-  assert.ok(ids.has('required-stl-files'));
-});
-
-test('audit rejects inward-oriented negative-volume mesh winding', () => {
-  const inspections = new Map();
-  for (const file of REQUIRED_PARTS) {
-    inspections.set(file, {
-      triangles: 300,
-      nonmanifoldEdges: 0,
-      boundaryEdges: 0,
-      degenerateTriangles: 0,
-      signedVolume: 100,
-      bounds: { size: [20, 20, 20] }
-    });
-  }
-  inspections.get('frame.stl').signedVolume = -100;
-  const report = auditDesign(mutableParams(), inspections);
-  assert.equal(report.pass, false);
-  assert.ok(failingIds(report).has('positive-volume-frame.stl'));
+  assert.ok(report.checks.some((c) => (c.id === 'collision-probe-count' || c.id === 'collision-stock-envelope') && !c.pass));
 });

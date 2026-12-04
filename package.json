@@ -2,7 +2,7 @@
   "name": "cornerclamp90-jig",
   "version": "0.1.0",
   "private": true,
-  "description": "Zero-dependency parametric cam-lock right-angle and picture-frame assembly jig",
+  "description": "Parametric manifold3d cam-lock right-angle and picture-frame assembly jig",
   "type": "module",
   "scripts": {
     "generate": "node src/generate.mjs",

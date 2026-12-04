@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="CornerClamp 90 - Cam-Lock Right-Angle Assembly Jig">
-<meta property="og:description" content="Parametric, zero-dependency cam-lock right-angle and picture-frame assembly jig with an offline sizing calculator, miter-tolerance tables, and deterministic printable STL parts.">
+<meta property="og:description" content="Parametric manifold3d cam-lock right-angle and picture-frame assembly jig with an offline sizing calculator, miter-tolerance tables, and deterministic printable STL parts.">
 <meta property="og:url" content="https://aariv.xyz/cornerclamp90-jig/">
 <meta property="og:image" content="https://aariv.xyz/cornerclamp90-jig/docs/og-preview.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -34,7 +34,7 @@ main{max-width:1180px;margin:auto;padding:24px}h1{margin:0 0 4px;font-size:2rem}
 <section>
 <div class="cards">
 <div class="card"><span>Thickness support</span><b id="support">—</b><span class="small muted">10–30 mm design range</span></div>
-<div class="card"><span>Pad tongue centerline</span><b id="padHeight">—</b><span class="small muted">continuous vertical slot</span></div>
+<div class="card"><span>Pad tongue centerline</span><b id="padHeight">—</b><span class="small muted">open vertical slot</span></div>
 <div class="card"><span>Corner angle</span><b id="cornerAngle">—</b><span class="small muted">after both miter errors</span></div>
 <div class="card"><span>Estimated miter gap</span><b id="miterGap">—</b><span class="small muted">at stock outer edge</span></div>
 </div>
@@ -62,13 +62,13 @@ main{max-width:1180px;margin:auto;padding:24px}h1{margin:0 0 4px;font-size:2rem}
 <tr><td>Minimum modeled wall</td><td>2.4 mm</td><td>Six 0.4 mm extrusion widths or equivalent conservative FDM wall</td></tr>
 </tbody></table>
 <h2>Interpretation notes</h2>
-<p class="small">All calculations run locally in this file; there are no network dependencies. The gap estimate is a first-order layout aid: <code>gap ≈ stock width × tan(errorA + errorB)</code>. Kerf is reported separately as a per-end length compensation because it affects cutting length rather than the angular opening. These estimates are not a substitute for dry-fitting and measuring real stock. The pad-height recommendation places the tongue centerline so the 20 mm pad face overlaps the board edge with additional bearing above the midline. Always verify the printed fit on scrap before clamping a glue-up.</p>
+<p class="small">All calculations run locally in this file; there are no network dependencies. The gap estimate is a first-order layout aid: <code>gap ≈ stock width × tan(errorA + errorB)</code>. Kerf is reported separately as a per-end length compensation because it affects cutting length rather than the angular opening. These estimates are not a substitute for dry-fitting and measuring real stock. The pad-height recommendation places the tongue centerline so the 10 mm pad face overlaps the board edge with additional bearing above the midline. Always verify the printed fit on scrap before clamping a glue-up.</p>
 <p class="small muted">This is a procedural design prototype and sizing companion. It does not claim that the design has been printed or tested on physical hardware.</p>
 </main>
 <script>
 (()=>{
 'use strict';
-const C={minBoard:10,maxBoard:30,slotBottom:6,slotTop:30,tongueThickness:4,padFaceHeight:20,channelWidth:12,camThrow:7,pivotDia:6,camBore:6.4,bed:180,frame:132};
+const C={minBoard:10,maxBoard:30,slotBottom:4.5,slotTop:23,tongueThickness:4,padFaceHeight:10,channelWidth:12,camThrow:7,pivotDia:6,camBore:6.4,bed:180,frame:132};
 const $=id=>document.getElementById(id);
 const inputs=['thickness','stockWidth','sideLength','errorA','errorB','clearance','kerf'].map($);
 const fmt=(n,d=2)=>`${n.toFixed(d)} mm`;

@@ -1,0 +1,538 @@
+{
+  "artifacts": {
+    "cam_lock_lever.stl": "6f985fb5a4be61baba7f30ffa995c39681b089bdb1a82483e7a860fc8de3fbff",
+    "clamp_pad.stl": "7b71d0bcc3f974cfcf979f48855cdb1a5ecfd4ce04bbe7a62b02c9075634fda9",
+    "frame.stl": "d7934081101bbc177c60d034e64cb3e408aff2df7ffbff05ef7b2571753e256c",
+    "sliding_wedge_block.stl": "5a2de72e8ade2f01ce9b685d1880adbfe48ba478123c5b5a7ce985a712f4f206"
+  },
+  "boardThicknessRangeMm": [
+    10.0,
+    30.0
+  ],
+  "collisionProbes": [
+    {
+      "padFrameIntersectionVolumeMm3": 0.0,
+      "padFrameMinimumGapMm": 0.5,
+      "padLiftAboveFrameMm": 0.5,
+      "padWedgeIntersectionVolumeMm3": 0.0,
+      "padWedgeMinimumGapMm": 0.2,
+      "stockThicknessMm": 10.0,
+      "wedgeXmm": 58.0
+    },
+    {
+      "padFrameIntersectionVolumeMm3": 0.0,
+      "padFrameMinimumGapMm": 0.5,
+      "padLiftAboveFrameMm": 0.5,
+      "padWedgeIntersectionVolumeMm3": 0.0,
+      "padWedgeMinimumGapMm": 0.2,
+      "stockThicknessMm": 10.0,
+      "wedgeXmm": 63.0
+    },
+    {
+      "padFrameIntersectionVolumeMm3": 0.0,
+      "padFrameMinimumGapMm": 0.5,
+      "padLiftAboveFrameMm": 0.5,
+      "padWedgeIntersectionVolumeMm3": 0.0,
+      "padWedgeMinimumGapMm": 0.2,
+      "stockThicknessMm": 10.0,
+      "wedgeXmm": 68.0
+    },
+    {
+      "padFrameIntersectionVolumeMm3": 0.0,
+      "padFrameMinimumGapMm": 0.5,
+      "padLiftAboveFrameMm": 1.5,
+      "padWedgeIntersectionVolumeMm3": 0.0,
+      "padWedgeMinimumGapMm": 0.2,
+      "stockThicknessMm": 12.0,
+      "wedgeXmm": 58.0
+    },
+    {
+      "padFrameIntersectionVolumeMm3": 0.0,
+      "padFrameMinimumGapMm": 0.5,
+      "padLiftAboveFrameMm": 1.5,
+      "padWedgeIntersectionVolumeMm3": 0.0,
+      "padWedgeMinimumGapMm": 0.2,
+      "stockThicknessMm": 12.0,
+      "wedgeXmm": 63.0
+    },
+    {
+      "padFrameIntersectionVolumeMm3": 0.0,
+      "padFrameMinimumGapMm": 0.5,
+      "padLiftAboveFrameMm": 1.5,
+      "padWedgeIntersectionVolumeMm3": 0.0,
+      "padWedgeMinimumGapMm": 0.2,
+      "stockThicknessMm": 12.0,
+      "wedgeXmm": 68.0
+    },
+    {
+      "padFrameIntersectionVolumeMm3": 0.0,
+      "padFrameMinimumGapMm": 1.581139,
+      "padLiftAboveFrameMm": 4.5,
+      "padWedgeIntersectionVolumeMm3": 0.0,
+      "padWedgeMinimumGapMm": 0.2,
+      "stockThicknessMm": 18.0,
+      "wedgeXmm": 58.0
+    },
+    {
+      "padFrameIntersectionVolumeMm3": 0.0,
+      "padFrameMinimumGapMm": 1.581139,
+      "padLiftAboveFrameMm": 4.5,
+      "padWedgeIntersectionVolumeMm3": 0.0,
+      "padWedgeMinimumGapMm": 0.2,
+      "stockThicknessMm": 18.0,
+      "wedgeXmm": 63.0
+    },
+    {
+      "padFrameIntersectionVolumeMm3": 0.0,
+      "padFrameMinimumGapMm": 1.581139,
+      "padLiftAboveFrameMm": 4.5,
+      "padWedgeIntersectionVolumeMm3": 0.0,
+      "padWedgeMinimumGapMm": 0.2,
+      "stockThicknessMm": 18.0,
+      "wedgeXmm": 68.0
+    },
+    {
+      "padFrameIntersectionVolumeMm3": 0.0,
+      "padFrameMinimumGapMm": 3.5,
+      "padLiftAboveFrameMm": 7.5,
+      "padWedgeIntersectionVolumeMm3": 0.0,
+      "padWedgeMinimumGapMm": 0.2,
+      "stockThicknessMm": 24.0,
+      "wedgeXmm": 58.0
+    },
+    {
+      "padFrameIntersectionVolumeMm3": 0.0,
+      "padFrameMinimumGapMm": 3.5,
+      "padLiftAboveFrameMm": 7.5,
+      "padWedgeIntersectionVolumeMm3": 0.0,
+      "padWedgeMinimumGapMm": 0.2,
+      "stockThicknessMm": 24.0,
+      "wedgeXmm": 63.0
+    },
+    {
+      "padFrameIntersectionVolumeMm3": 0.0,
+      "padFrameMinimumGapMm": 3.5,
+      "padLiftAboveFrameMm": 7.5,
+      "padWedgeIntersectionVolumeMm3": 0.0,
+      "padWedgeMinimumGapMm": 0.2,
+      "stockThicknessMm": 24.0,
+      "wedgeXmm": 68.0
+    },
+    {
+      "padFrameIntersectionVolumeMm3": 0.0,
+      "padFrameMinimumGapMm": 3.5,
+      "padLiftAboveFrameMm": 10.5,
+      "padWedgeIntersectionVolumeMm3": 0.0,
+      "padWedgeMinimumGapMm": 0.2,
+      "stockThicknessMm": 30.0,
+      "wedgeXmm": 58.0
+    },
+    {
+      "padFrameIntersectionVolumeMm3": 0.0,
+      "padFrameMinimumGapMm": 3.5,
+      "padLiftAboveFrameMm": 10.5,
+      "padWedgeIntersectionVolumeMm3": 0.0,
+      "padWedgeMinimumGapMm": 0.2,
+      "stockThicknessMm": 30.0,
+      "wedgeXmm": 63.0
+    },
+    {
+      "padFrameIntersectionVolumeMm3": 0.0,
+      "padFrameMinimumGapMm": 3.5,
+      "padLiftAboveFrameMm": 10.5,
+      "padWedgeIntersectionVolumeMm3": 0.0,
+      "padWedgeMinimumGapMm": 0.2,
+      "stockThicknessMm": 30.0,
+      "wedgeXmm": 68.0
+    }
+  ],
+  "coordinateSystem": "right-handed millimetres; printable STL orientation has +Z upward and zmin=0",
+  "derived": {
+    "camBoreClearanceMm": 0.4,
+    "camMinimumWallMm": 4.3,
+    "camThrowMm": 7.0,
+    "channelClearancePerSideMm": 0.2,
+    "fenceOutlineMm": [
+      [
+        27.0,
+        27.0
+      ],
+      [
+        132.0,
+        27.0
+      ],
+      [
+        132.0,
+        36.0
+      ],
+      [
+        44.0,
+        36.0
+      ],
+      [
+        36.0,
+        44.0
+      ],
+      [
+        36.0,
+        132.0
+      ],
+      [
+        27.0,
+        132.0
+      ]
+    ],
+    "padInsertionEndClearanceMm": 2.0,
+    "padMinimumBaseClearanceMm": 0.5,
+    "padSlotClearancePerSideMm": 0.2,
+    "padToGuideRailClearancePerSideMm": 0.5,
+    "wedgeTravelMm": 10.0
+  },
+  "generator": {
+    "deterministic": true,
+    "geometryKernel": "manifold3d boolean union/subtraction",
+    "script": "cad/generate_cornerclamp.py"
+  },
+  "padTravel": {
+    "maximumLiftAboveFrameMm": 10.5,
+    "minimumLiftAboveFrameMm": 0.5,
+    "orientation": "pad tongue slides in the open-top vertical wedge slot; no detent action is claimed",
+    "stockProbesMm": [
+      10.0,
+      12.0,
+      18.0,
+      24.0,
+      30.0
+    ],
+    "wedgeXProbesMm": [
+      58.0,
+      63.0,
+      68.0
+    ]
+  },
+  "parameters": {
+    "board": {
+      "maxThickness": 30.0,
+      "minThickness": 10.0
+    },
+    "cam": {
+      "boreDiameter": 6.4,
+      "eccentricity": 3.5,
+      "gripRadius": 5.0,
+      "handleLength": 48.0,
+      "handleWidth": 10.0,
+      "outerRadius": 11.0,
+      "requiredLockingStroke": 5.0,
+      "thickness": 8.0
+    },
+    "frame": {
+      "armLength": 132.0,
+      "armWidth": 36.0,
+      "baseThickness": 6.0,
+      "chamferLeg": 8.0,
+      "channelCenter": 18.0,
+      "channelWidth": 12.0,
+      "embedDepth": 1.0,
+      "fenceHeight": 15.0,
+      "fenceInnerX": 36.0,
+      "fenceInnerY": 36.0,
+      "fenceStart": 44.0,
+      "fenceWidth": 9.0,
+      "pivotBossDiameter": 6.0,
+      "pivotBossHeight": 9.0,
+      "railHeight": 3.0,
+      "railLength": 74.0,
+      "railStart": 48.0,
+      "railWidth": 3.0,
+      "xPivot": [
+        126.0,
+        18.0
+      ],
+      "yPivot": [
+        18.0,
+        126.0
+      ]
+    },
+    "mesh": {
+      "circleSegments": 64
+    },
+    "pad": {
+      "faceHeight": 10.0,
+      "faceThickness": 4.0,
+      "faceWidth": 11.0,
+      "maximumLiftAboveFrameMm": 10.5,
+      "minimumLiftAboveFrameMm": 0.5,
+      "nominalAxialClearanceMm": 0.2,
+      "tongueBottomZ": 6.0,
+      "tongueEmbed": 0.8,
+      "tongueLength": 11.0,
+      "tongueThickness": 4.0,
+      "tongueWidth": 5.6
+    },
+    "printer": {
+      "bedX": 180.0,
+      "bedY": 180.0,
+      "layerHeight": 0.2,
+      "minWallThickness": 2.4,
+      "nozzleDiameter": 0.4,
+      "slidingClearancePerSide": 0.2
+    },
+    "product": "CornerClamp 90",
+    "schemaVersion": 2,
+    "units": "mm",
+    "wedge": {
+      "baseHeight": 4.0,
+      "carriageDepth": 12.0,
+      "carriageTopZ": 23.0,
+      "length": 54.0,
+      "rearBodyEndX": 42.0,
+      "rearBodyStartX": 11.0,
+      "rearBodyTopZ": 14.0,
+      "slotFloorZ": 4.5,
+      "slotWidth": 6.0,
+      "tailEndX": 54.0,
+      "tailStartX": 40.0,
+      "tailTopZ": 14.0,
+      "travelMaxX": 68.0,
+      "travelMinX": 58.0,
+      "width": 11.6
+    }
+  },
+  "parts": {
+    "cam_lock_lever.stl": {
+      "bytes": 30684,
+      "id": "eccentric-cam-lock-lever",
+      "printMetrics": {
+        "bboxMm": {
+          "max": [
+            72.699997,
+            22.0,
+            8.0
+          ],
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            72.699997,
+            22.0,
+            8.0
+          ]
+        },
+        "bedContactAreaMm2": 847.576322,
+        "downwardFacingAreaAboveBedMm2": 0.0,
+        "firstLayerAreaMm2": 847.576322,
+        "firstLayerIslandCount": 1,
+        "firstLayerSliceZMm": 0.05,
+        "shellCount": 1,
+        "surfaceAreaMm2": 3202.015037,
+        "unsupportedHorizontalUndersideAreaMm2": 0.0,
+        "unsupportedOverhangAreaMm2": 0.0,
+        "volumeMm3": 6780.610576,
+        "watertight": true,
+        "windingConsistent": true,
+        "zMinMm": 0.0
+      },
+      "sha256": "6f985fb5a4be61baba7f30ffa995c39681b089bdb1a82483e7a860fc8de3fbff",
+      "triangles": 612,
+      "useBboxMm": {
+        "max": [
+          65.2,
+          11.0,
+          8.0
+        ],
+        "min": [
+          -7.5,
+          -11.0,
+          0.0
+        ],
+        "size": [
+          72.7,
+          22.0,
+          8.0
+        ]
+      },
+      "vertices": 306
+    },
+    "clamp_pad.stl": {
+      "bytes": 1584,
+      "id": "low-clearance-clamp-pad-flat-print",
+      "printMetrics": {
+        "bboxMm": {
+          "max": [
+            10.0,
+            11.0,
+            14.2
+          ],
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            10.0,
+            11.0,
+            14.2
+          ]
+        },
+        "bedContactAreaMm2": 110.0,
+        "downwardFacingAreaAboveBedMm2": 0.0,
+        "firstLayerAreaMm2": 110.0,
+        "firstLayerIslandCount": 1,
+        "firstLayerSliceZMm": 0.05,
+        "shellCount": 1,
+        "surfaceAreaMm2": 583.839999,
+        "unsupportedHorizontalUndersideAreaMm2": 0.0,
+        "unsupportedOverhangAreaMm2": 0.0,
+        "volumeMm3": 668.480002,
+        "watertight": true,
+        "windingConsistent": true,
+        "zMinMm": 0.0
+      },
+      "sha256": "7b71d0bcc3f974cfcf979f48855cdb1a5ecfd4ce04bbe7a62b02c9075634fda9",
+      "triangles": 30,
+      "useBboxMm": {
+        "max": [
+          10.2,
+          5.5,
+          10.0
+        ],
+        "min": [
+          -4.0,
+          -5.5,
+          0.0
+        ],
+        "size": [
+          14.2,
+          11.0,
+          10.0
+        ]
+      },
+      "vertices": 17
+    },
+    "frame.stl": {
+      "bytes": 32284,
+      "id": "l-frame-with-reference-fences",
+      "printMetrics": {
+        "bboxMm": {
+          "max": [
+            132.0,
+            132.0,
+            21.0
+          ],
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            132.0,
+            132.0,
+            21.0
+          ]
+        },
+        "bedContactAreaMm2": 8272.0,
+        "downwardFacingAreaAboveBedMm2": 0.0,
+        "firstLayerAreaMm2": 8272.0,
+        "firstLayerIslandCount": 1,
+        "firstLayerSliceZMm": 0.05,
+        "shellCount": 1,
+        "surfaceAreaMm2": 27240.861405,
+        "unsupportedHorizontalUndersideAreaMm2": 0.0,
+        "unsupportedOverhangAreaMm2": 0.0,
+        "volumeMm3": 80419.120892,
+        "watertight": true,
+        "windingConsistent": true,
+        "zMinMm": 0.0
+      },
+      "sha256": "d7934081101bbc177c60d034e64cb3e408aff2df7ffbff05ef7b2571753e256c",
+      "triangles": 644,
+      "useBboxMm": {
+        "max": [
+          132.0,
+          132.0,
+          21.0
+        ],
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          132.0,
+          132.0,
+          21.0
+        ]
+      },
+      "vertices": 324
+    },
+    "sliding_wedge_block.stl": {
+      "bytes": 4084,
+      "id": "sliding-wedge-block-open-pad-slot",
+      "printMetrics": {
+        "bboxMm": {
+          "max": [
+            54.0,
+            11.6,
+            23.0
+          ],
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            54.0,
+            11.6,
+            23.0
+          ]
+        },
+        "bedContactAreaMm2": 626.400021,
+        "downwardFacingAreaAboveBedMm2": 0.0,
+        "firstLayerAreaMm2": 626.400021,
+        "firstLayerIslandCount": 1,
+        "firstLayerSliceZMm": 0.05,
+        "shellCount": 1,
+        "surfaceAreaMm2": 3660.492001,
+        "unsupportedHorizontalUndersideAreaMm2": 0.0,
+        "unsupportedOverhangAreaMm2": 0.0,
+        "volumeMm3": 7850.571669,
+        "watertight": true,
+        "windingConsistent": true,
+        "zMinMm": 0.0
+      },
+      "sha256": "5a2de72e8ade2f01ce9b685d1880adbfe48ba478123c5b5a7ce985a712f4f206",
+      "triangles": 80,
+      "useBboxMm": {
+        "max": [
+          54.0,
+          5.8,
+          23.0
+        ],
+        "min": [
+          0.0,
+          -5.8,
+          0.0
+        ],
+        "size": [
+          54.0,
+          11.6,
+          23.0
+        ]
+      },
+      "vertices": 42
+    }
+  },
+  "printContract": {
+    "firstLayerIslandCount": 1,
+    "singleShell": true,
+    "supportMaterialRequired": false,
+    "unsupportedHorizontalUndersideAreaMm2": 0.0,
+    "unsupportedOverhangAreaMm2": 0.0,
+    "watertightManifold": true,
+    "zMinMm": 0.0
+  },
+  "schema": "cornerclamp90-dimensions/v2",
+  "units": "mm"
+}

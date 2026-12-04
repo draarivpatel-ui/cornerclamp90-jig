@@ -28,8 +28,8 @@ Each arm uses the same printed clamping station:
 
 - a sliding wedge block guided in a 12 mm channel;
 - an eccentric cam-lock lever rotating on an integral 6 mm printed pivot boss;
-- a removable clamp pad whose tongue fits the continuous vertical slot in the wedge block;
-- pad positioning coverage for boards from 10 mm through 30 mm thick.
+- a removable narrow clamp pad whose tongue fits the open vertical slot in the wedge block;
+- pad positioning coverage for boards from 10 mm through 30 mm thick. The smooth tongue has no detent action; height is user-set and must be validated in the printed fit.
 
 The mechanism is intentionally threaded-fastener-free. The cam has a 3.5 mm eccentric offset, providing 7 mm of total locking throw. The default printed interfaces are dimensioned for ordinary FDM clearances: 0.20 mm per side at the wedge channel and pad tongue, and 0.40 mm diametral clearance at the cam bore.
 
@@ -39,14 +39,14 @@ This is a **procedural design prototype**. The geometry generator, binary STLs, 
 
 ## Print orientation draft
 
-Print parts separately in the orientations supplied by the generated STL files:
+Print parts separately in the orientations supplied by the generated STL files. The regenerated v2 orientations are audited for zmin 0, zero unsupported horizontal underside area, zero over-45 unsupported area, and one connected first-layer island:
 
 | Part | Quantity | Draft material | Notes |
 |---|---:|---|---|
 | `frame.stl` | 1 | PETG or PLA+ | Flat on bed; no supports intended |
 | `sliding_wedge_block.stl` | 2 | PETG preferred | Flat on bed; inspect channel fit and tune flow if tight |
 | `cam_lock_lever.stl` | 2 | PETG preferred | Flat on bed; bore should rotate freely on pivot boss |
-| `clamp_pad.stl` | 2 | PETG or PLA+ | Flat on bed; test tongue fit in continuous slot |
+| `clamp_pad.stl` | 2 | PETG or PLA+ | Supplied orientation is flat on its broad face with the tongue upward; test tongue fit in the open slot |
 
 Draft starting point: 0.2 mm layers, 0.4 mm nozzle, 4 walls, 25–40% gyroid or cubic infill. These are starting settings only, not validated print instructions.
 
