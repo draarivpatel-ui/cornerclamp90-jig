@@ -18,7 +18,9 @@ test('offline calculator has no external network dependencies', () => {
   const html = read('index.html');
   assert.equal(/<script[^>]+src=/i.test(html), false);
   assert.equal(/<link[^>]+href=/i.test(html), false);
-  assert.equal(/https?:\/\//i.test(html), false);
+  const socialMeta = /<meta (?:property|name)="(?:og|twitter):[^"]+" content="https:\/\/aariv\.xyz\/cornerclamp90-jig\/[^"]*">/g;
+  assert.equal((html.match(socialMeta) ?? []).length, 3);
+  assert.equal(/https?:\/\//i.test(html.replace(socialMeta, '')), false);
   assert.equal(/@import/i.test(html), false);
   assert.match(html, /CornerClamp 90 sizing and miter-tolerance companion/);
   assert.match(html, /minBoard:10/);
