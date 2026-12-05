@@ -34,7 +34,10 @@ test('OpenSCAD reference has a use assembly and revised pad geometry constants',
 
 test('offline calculator has no external runtime dependencies', () => {
   const html = read('index.html');
-  assert.equal(/<script[^>]+src=/i.test(html), false);
-  assert.equal(/<link[^>]+href=/i.test(html), false);
+  const canonical = '<link rel="canonical" href="https://aariv.xyz/cornerclamp90-jig/" />';
+  assert.ok(html.includes(canonical), 'exact canonical link missing');
+  const withoutCanonical = html.replace(canonical, '');
+  assert.equal(/<script[^>]+src=/i.test(withoutCanonical), false);
+  assert.equal(/<link[^>]+href=/i.test(withoutCanonical), false);
   assert.match(html, /minBoard:10/); assert.match(html, /maxBoard:30/); assert.match(html, /camThrow:7/);
 });
