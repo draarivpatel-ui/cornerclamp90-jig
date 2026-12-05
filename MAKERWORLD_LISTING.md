@@ -79,4 +79,4 @@ Contest target deadline noted for planning: January 11, 2027 at 23:59 UTC. This 
 
 ## License draft
 
-CC0-1.0, unless the final author chooses a different MakerWorld-compatible license before publication.
+MIT. See `LICENSE` for the full license text; preserve its copyright and permission notice when redistributing.

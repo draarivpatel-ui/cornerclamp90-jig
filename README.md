@@ -79,4 +79,4 @@ dist/                        generated binary STLs, manifest, and dimensions.jso
 
 ## License
 
-CC0-1.0. See the package metadata and listing draft before republication.
+MIT. See `LICENSE` for the full license text.
